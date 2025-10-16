@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 25.2.5.2 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.5in 11in; margin: 0.79in }
+		p { margin-bottom: 0.1in; line-height: 115%; background: transparent }
+		pre { background: transparent }
+		pre.western { font-family: "Liberation Mono", monospace; font-size: 10pt }
+		pre.cjk { font-family: "Noto Sans Mono CJK SC", monospace; font-size: 10pt }
+		pre.ctl { font-family: "Liberation Mono", monospace; font-size: 10pt }
+	</style>
+</head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><pre class="western">import React, { useState } from 'react';
+import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { Leaf, Droplets, Zap, DollarSign, Users, FileText, BookOpen, Globe, CheckCircle, Download, Search, Plus, Edit, TrendingUp, TrendingDown, Minus, Wind, Sprout } from 'lucide-react';
+
+const ESGDashboard = () =&gt; {
+  const [activeTab, setActiveTab] = useState('dashboard');
+
+  // ESG Ratings data
+  const esgRatings = [
+    { 
+      agency: 'S&amp;P Global ESG Score', 
+      rating: 'B+', 
+      score: '72/100',
+      trend: 'up',
+      lastUpdated: 'Sep 2025',
+      color: 'text-emerald-600'
+    },
+    { 
+      agency: 'Sustainalytics ESG Risk', 
+      rating: 'Medium Risk', 
+      score: '24.3',
+      trend: 'down',
+      lastUpdated: 'Aug 2025',
+      color: 'text-amber-600'
+    },
+    { 
+      agency: 'MSCI ESG Rating', 
+      rating: 'A', 
+      score: '7.8/10',
+      trend: 'up',
+      lastUpdated: 'Oct 2025',
+      color: 'text-teal-600'
+    },
+    { 
+      agency: 'Refinitiv ESG Score', 
+      rating: 'B', 
+      score: '68/100',
+      trend: 'stable',
+      lastUpdated: 'Sep 2025',
+      color: 'text-cyan-600'
+    },
+    { 
+      agency: 'CDP Climate Score', 
+      rating: 'A-', 
+      score: 'Leadership',
+      trend: 'up',
+      lastUpdated: 'Jul 2025',
+      color: 'text-lime-600'
+    }
+  ];
+
+  // Recycled waste data
+  const recycledWasteData = [
+    { category: 'Q1', plastic: 3.2, paper: 4.5, general: 2.8 },
+    { category: 'Q2', plastic: 3.8, paper: 5.2, general: 3.1 },
+    { category: 'Q3', plastic: 4.5, paper: 6.3, general: 3.7 },
+    { category: 'Q4', plastic: 5.1, paper: 7.8, general: 4.2 }
+  ];
+
+  // Workforce diversity data
+  const workforceDiversityData = [
+    { category: 'Full-Time Employees', male: 19, female: 13 },
+    { category: 'Part-Time/Contractors', male: 3, female: 7 }
+  ];
+
+  // Community spending data
+  const communitySpendingData = [
+    { name: 'Education and Skills Training', value: 350, color: '#065f46' },
+    { name: 'Healthcare', value: 250, color: '#0d9488' },
+    { name: 'Sports Sponsorship', value: 180, color: '#14b8a6' },
+    { name: 'Community Infrastructure', value: 150, color: '#84cc16' },
+    { name: 'Energy Conservation', value: 70, color: '#22d3ee' }
+  ];
+
+  // Lending Portfolio
+  const lendingPortfolioData = [
+    { name: 'Green Finance Projects', value: 22.5, color: '#10b981' },
+    { name: 'SME', value: 18.3, color: '#14b8a6' },
+    { name: 'Oil &amp; Gas', value: 16.7, color: '#0891b2' },
+    { name: 'Manufacturing', value: 14.2, color: '#0d9488' },
+    { name: 'Construction', value: 11.8, color: '#84cc16' },
+    { name: 'Retail &amp; Wholesale', value: 8.4, color: '#06b6d4' },
+    { name: 'Logistics and Transportation', value: 5.6, color: '#22d3ee' },
+    { name: 'Investment', value: 2.5, color: '#67e8f9' }
+  ];
+
+  const COLORS = ['#065f46', '#0d9488', '#14b8a6', '#84cc16', '#22d3ee'];
+
+  return (
+    &lt;div className=&quot;min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50&quot;&gt;
+      {/* Decorative background elements */}
+      &lt;div className=&quot;fixed inset-0 overflow-hidden pointer-events-none&quot;&gt;
+        &lt;div className=&quot;absolute top-0 right-0 w-96 h-96 bg-emerald-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse&quot;&gt;&lt;/div&gt;
+        &lt;div className=&quot;absolute bottom-0 left-0 w-96 h-96 bg-teal-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse&quot; style={{animationDelay: '2s'}}&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div className=&quot;relative p-6 md:p-8&quot;&gt;
+        &lt;div className=&quot;max-w-[1600px] mx-auto&quot;&gt;
+          {/* Header */}
+          &lt;div className=&quot;mb-8&quot;&gt;
+            &lt;div className=&quot;flex items-center gap-2 text-sm text-emerald-700 mb-4&quot;&gt;
+              &lt;Sprout className=&quot;w-4 h-4&quot; /&gt;
+              &lt;span&gt;Group&lt;/span&gt;
+              &lt;span&gt;›&lt;/span&gt;
+              &lt;span className=&quot;font-semibold&quot;&gt;ESG Management&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div className=&quot;flex items-center justify-between flex-wrap gap-4&quot;&gt;
+              &lt;div&gt;
+                &lt;h1 className=&quot;text-4xl font-bold bg-gradient-to-r from-emerald-700 to-teal-600 bg-clip-text text-transparent mb-2&quot;&gt;
+                  ESG Management
+                &lt;/h1&gt;
+                &lt;p className=&quot;text-emerald-600&quot;&gt;Sustainability &amp; Environmental Performance Dashboard&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+                &lt;Wind className=&quot;w-6 h-6 text-teal-600&quot; /&gt;
+                &lt;Leaf className=&quot;w-6 h-6 text-emerald-600&quot; /&gt;
+                &lt;Droplets className=&quot;w-6 h-6 text-cyan-600&quot; /&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            
+            {/* Tabs */}
+            &lt;div className=&quot;flex gap-2 mt-6 border-b-2 border-emerald-200&quot;&gt;
+              &lt;button
+                onClick={() =&gt; setActiveTab('dashboard')}
+                className={`px-6 py-3 font-semibold transition-all rounded-t-lg ${
+                  activeTab === 'dashboard'
+                    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg'
+                    : 'text-emerald-700 hover:bg-emerald-100'
+                }`}
+              &gt;
+                ESG Dashboard
+              &lt;/button&gt;
+              &lt;button
+                onClick={() =&gt; setActiveTab('scorecard')}
+                className={`px-6 py-3 font-semibold transition-all rounded-t-lg ${
+                  activeTab === 'scorecard'
+                    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg'
+                    : 'text-emerald-700 hover:bg-emerald-100'
+                }`}
+              &gt;
+                ESG Scorecard
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          {/* Main Content */}
+          {activeTab === 'dashboard' ? (
+          &lt;div className=&quot;grid grid-cols-1 lg:grid-cols-3 gap-6&quot;&gt;
+            {/* Left Column - Main Metrics */}
+            &lt;div className=&quot;lg:col-span-2 space-y-6&quot;&gt;
+              {/* Top Metrics Row */}
+              &lt;div className=&quot;grid grid-cols-4 gap-4&quot;&gt;
+                {/* GHG Emissions */}
+                &lt;div className=&quot;bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 border-l-4 border-red-400 hover:shadow-xl transition-all&quot;&gt;
+                  &lt;div className=&quot;flex items-center justify-between mb-2&quot;&gt;
+                    &lt;Wind className=&quot;w-5 h-5 text-red-500&quot; /&gt;
+                  &lt;/div&gt;
+                  &lt;h3 className=&quot;text-xs font-medium text-gray-600 mb-1&quot;&gt;GHG Emissions&lt;/h3&gt;
+                  &lt;p className=&quot;text-3xl font-bold text-gray-900&quot;&gt;8 450&lt;/p&gt;
+                  &lt;p className=&quot;text-xs text-gray-500 mt-1&quot;&gt;MtCO2e&lt;/p&gt;
+                &lt;/div&gt;
+
+                {/* Energy Consumption */}
+                &lt;div className=&quot;bg-gradient-to-br from-amber-500 to-orange-500 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all&quot;&gt;
+                  &lt;div className=&quot;flex items-center justify-between mb-2&quot;&gt;
+                    &lt;Zap className=&quot;w-5 h-5 text-white&quot; /&gt;
+                  &lt;/div&gt;
+                  &lt;h3 className=&quot;text-xs font-medium text-white/90 mb-1&quot;&gt;ENERGY CONSUM.&lt;/h3&gt;
+                  &lt;p className=&quot;text-3xl font-bold text-white&quot;&gt;6 350&lt;/p&gt;
+                  &lt;p className=&quot;text-xs text-white/80 mt-1&quot;&gt;GJ&lt;/p&gt;
+                &lt;/div&gt;
+
+                {/* Water Usage */}
+                &lt;div className=&quot;bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all&quot;&gt;
+                  &lt;div className=&quot;flex items-center justify-between mb-2&quot;&gt;
+                    &lt;Droplets className=&quot;w-5 h-5 text-white&quot; /&gt;
+                  &lt;/div&gt;
+                  &lt;h3 className=&quot;text-xs font-medium text-white/90 mb-1&quot;&gt;WATER USAGE&lt;/h3&gt;
+                  &lt;p className=&quot;text-3xl font-bold text-white&quot;&gt;12 780&lt;/p&gt;
+                  &lt;p className=&quot;text-xs text-white/80 mt-1&quot;&gt;KL&lt;/p&gt;
+                &lt;/div&gt;
+
+                {/* Green Financing */}
+                &lt;div className=&quot;bg-gradient-to-br from-emerald-500 to-teal-500 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all&quot;&gt;
+                  &lt;div className=&quot;flex items-center justify-between mb-2&quot;&gt;
+                    &lt;DollarSign className=&quot;w-5 h-5 text-white&quot; /&gt;
+                  &lt;/div&gt;
+                  &lt;h3 className=&quot;text-xs font-medium text-white/90 mb-1&quot;&gt;Green Financing&lt;/h3&gt;
+                  &lt;p className=&quot;text-3xl font-bold text-white&quot;&gt;3.2&lt;/p&gt;
+                  &lt;p className=&quot;text-xs text-white/80 mt-1&quot;&gt;KD&lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* Charts Row */}
+              &lt;div className=&quot;grid grid-cols-2 gap-6&quot;&gt;
+                {/* Recycled Waste */}
+                &lt;div className=&quot;bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all&quot;&gt;
+                  &lt;div className=&quot;flex items-center gap-3 mb-4&quot;&gt;
+                    &lt;div className=&quot;p-2 bg-emerald-100 rounded-lg&quot;&gt;
+                      &lt;Leaf className=&quot;w-5 h-5 text-emerald-600&quot; /&gt;
+                    &lt;/div&gt;
+                    &lt;div&gt;
+                      &lt;h3 className=&quot;text-lg font-semibold text-gray-900&quot;&gt;Recycled waste&lt;/h3&gt;
+                      &lt;p className=&quot;text-xs text-gray-500&quot;&gt;MT (Metric Tons)&lt;/p&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                  &lt;ResponsiveContainer width=&quot;100%&quot; height={250}&gt;
+                    &lt;BarChart data={recycledWasteData}&gt;
+                      &lt;CartesianGrid strokeDasharray=&quot;3 3&quot; stroke=&quot;#d1fae5&quot; /&gt;
+                      &lt;XAxis dataKey=&quot;category&quot; stroke=&quot;#065f46&quot; /&gt;
+                      &lt;YAxis stroke=&quot;#065f46&quot; /&gt;
+                      &lt;Tooltip 
+                        contentStyle={{ 
+                          backgroundColor: '#ffffff', 
+                          border: '1px solid #10b981', 
+                          borderRadius: '12px',
+                          boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+                        }}
+                      /&gt;
+                      &lt;Legend /&gt;
+                      &lt;Bar dataKey=&quot;plastic&quot; stackId=&quot;a&quot; fill=&quot;#0891b2&quot; name=&quot;Plastic&quot; radius={[4, 4, 0, 0]} /&gt;
+                      &lt;Bar dataKey=&quot;paper&quot; stackId=&quot;a&quot; fill=&quot;#84cc16&quot; name=&quot;Paper&quot; radius={[4, 4, 0, 0]} /&gt;
+                      &lt;Bar dataKey=&quot;general&quot; stackId=&quot;a&quot; fill=&quot;#64748b&quot; name=&quot;General Waste&quot; radius={[4, 4, 0, 0]} /&gt;
+                    &lt;/BarChart&gt;
+                  &lt;/ResponsiveContainer&gt;
+                &lt;/div&gt;
+
+                {/* Workforce Diversity */}
+                &lt;div className=&quot;bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all&quot;&gt;
+                  &lt;div className=&quot;flex items-center gap-3 mb-4&quot;&gt;
+                    &lt;div className=&quot;p-2 bg-teal-100 rounded-lg&quot;&gt;
+                      &lt;Users className=&quot;w-5 h-5 text-teal-600&quot; /&gt;
+                    &lt;/div&gt;
+                    &lt;h3 className=&quot;text-lg font-semibold text-gray-900&quot;&gt;Workforce diversity&lt;/h3&gt;
+                  &lt;/div&gt;
+                  &lt;ResponsiveContainer width=&quot;100%&quot; height={250}&gt;
+                    &lt;BarChart data={workforceDiversityData}&gt;
+                      &lt;CartesianGrid strokeDasharray=&quot;3 3&quot; stroke=&quot;#d1fae5&quot; /&gt;
+                      &lt;XAxis 
+                        dataKey=&quot;category&quot; 
+                        stroke=&quot;#065f46&quot;
+                        tick={{ fontSize: 12 }}
+                        interval={0}
+                        angle={0}
+                      /&gt;
+                      &lt;YAxis stroke=&quot;#065f46&quot; /&gt;
+                      &lt;Tooltip 
+                        contentStyle={{ 
+                          backgroundColor: '#ffffff', 
+                          border: '1px solid #10b981', 
+                          borderRadius: '12px',
+                          boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+                        }}
+                      /&gt;
+                      &lt;Legend /&gt;
+                      &lt;Bar dataKey=&quot;male&quot; fill=&quot;#1e3a5f&quot; name=&quot;Male&quot; radius={[4, 4, 0, 0]} /&gt;
+                      &lt;Bar dataKey=&quot;female&quot; fill=&quot;#fbbf24&quot; name=&quot;Female&quot; radius={[4, 4, 0, 0]} /&gt;
+                    &lt;/BarChart&gt;
+                  &lt;/ResponsiveContainer&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* Bottom Charts Row */}
+              &lt;div className=&quot;grid grid-cols-2 gap-6&quot;&gt;
+                {/* Community Spending */}
+                &lt;div className=&quot;bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all&quot;&gt;
+                  &lt;div className=&quot;flex items-center gap-3 mb-4&quot;&gt;
+                    &lt;div className=&quot;p-2 bg-cyan-100 rounded-lg&quot;&gt;
+                      &lt;Globe className=&quot;w-5 h-5 text-cyan-600&quot; /&gt;
+                    &lt;/div&gt;
+                    &lt;div&gt;
+                      &lt;h3 className=&quot;text-lg font-semibold text-gray-900&quot;&gt;Community Spending&lt;/h3&gt;
+                      &lt;p className=&quot;text-xs text-gray-500&quot;&gt;Amount in KD (Kuwaiti Dinar)&lt;/p&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                  &lt;ResponsiveContainer width=&quot;100%&quot; height={250}&gt;
+                    &lt;BarChart data={communitySpendingData} layout=&quot;vertical&quot;&gt;
+                      &lt;CartesianGrid strokeDasharray=&quot;3 3&quot; stroke=&quot;#d1fae5&quot; /&gt;
+                      &lt;XAxis type=&quot;number&quot; stroke=&quot;#065f46&quot; label={{ value: 'Amount (KD)', position: 'bottom', offset: 0 }} /&gt;
+                      &lt;YAxis dataKey=&quot;name&quot; type=&quot;category&quot; width={150} tick={{ fontSize: 11 }} stroke=&quot;#065f46&quot; /&gt;
+                      &lt;Tooltip 
+                        contentStyle={{ 
+                          backgroundColor: '#ffffff', 
+                          border: '1px solid #10b981', 
+                          borderRadius: '12px',
+                          boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+                        }}
+                        formatter={(value) =&gt; `${value} KD`}
+                      /&gt;
+                      &lt;Bar dataKey=&quot;value&quot; radius={[0, 8, 8, 0]}&gt;
+                        {communitySpendingData.map((entry, index) =&gt; (
+                          &lt;Cell key={`cell-${index}`} fill={entry.color} /&gt;
+                        ))}
+                      &lt;/Bar&gt;
+                    &lt;/BarChart&gt;
+                  &lt;/ResponsiveContainer&gt;
+                &lt;/div&gt;
+
+                {/* Lending Portfolio */}
+                &lt;div className=&quot;bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all&quot;&gt;
+                  &lt;div className=&quot;flex items-center gap-3 mb-4&quot;&gt;
+                    &lt;div className=&quot;p-2 bg-emerald-100 rounded-lg&quot;&gt;
+                      &lt;DollarSign className=&quot;w-5 h-5 text-emerald-600&quot; /&gt;
+                    &lt;/div&gt;
+                    &lt;h3 className=&quot;text-lg font-semibold text-gray-900&quot;&gt;Lending Portfolio&lt;/h3&gt;
+                  &lt;/div&gt;
+                  &lt;ResponsiveContainer width=&quot;100%&quot; height={200}&gt;
+                    &lt;PieChart&gt;
+                      &lt;Pie
+                        data={lendingPortfolioData}
+                        cx=&quot;50%&quot;
+                        cy=&quot;50%&quot;
+                        innerRadius={50}
+                        outerRadius={80}
+                        paddingAngle={3}
+                        dataKey=&quot;value&quot;
+                        label={({ value }) =&gt; `${value}%`}
+                        labelLine={true}
+                      &gt;
+                        {lendingPortfolioData.map((entry, index) =&gt; (
+                          &lt;Cell key={`cell-${index}`} fill={entry.color} /&gt;
+                        ))}
+                      &lt;/Pie&gt;
+                      &lt;Tooltip formatter={(value) =&gt; `${value}%`} /&gt;
+                    &lt;/PieChart&gt;
+                  &lt;/ResponsiveContainer&gt;
+                  &lt;div className=&quot;mt-4 grid grid-cols-2 gap-2&quot;&gt;
+                    {lendingPortfolioData.map((item, index) =&gt; (
+                      &lt;div key={index} className=&quot;flex items-center gap-2&quot;&gt;
+                        &lt;div className=&quot;w-3 h-3 rounded-full&quot; style={{ backgroundColor: item.color }}&gt;&lt;/div&gt;
+                        &lt;span className=&quot;text-xs text-gray-700&quot;&gt;{item.name}&lt;/span&gt;
+                      &lt;/div&gt;
+                    ))}
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            {/* Right Column - Quick Links &amp; Reports */}
+            &lt;div className=&quot;space-y-6&quot;&gt;
+              {/* Quick Links */}
+              &lt;div className=&quot;bg-gradient-to-br from-emerald-600 to-teal-600 rounded-2xl shadow-xl p-6&quot;&gt;
+                &lt;div className=&quot;flex items-center gap-2 mb-6&quot;&gt;
+                  &lt;Sprout className=&quot;w-5 h-5 text-white&quot; /&gt;
+                  &lt;h3 className=&quot;text-white font-bold text-lg&quot;&gt;QUICK LINKS&lt;/h3&gt;
+                &lt;/div&gt;
+                &lt;div className=&quot;space-y-3&quot;&gt;
+                  &lt;button className=&quot;w-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white rounded-xl p-4 flex items-center justify-between transition-all hover:scale-105&quot;&gt;
+                    &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+                      &lt;BookOpen className=&quot;w-5 h-5&quot; /&gt;
+                      &lt;span className=&quot;font-medium&quot;&gt;ESG Topics Library&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;span&gt;→&lt;/span&gt;
+                  &lt;/button&gt;
+                  &lt;button className=&quot;w-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white rounded-xl p-4 flex items-center justify-between transition-all hover:scale-105&quot;&gt;
+                    &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+                      &lt;BarChart className=&quot;w-5 h-5&quot; /&gt;
+                      &lt;span className=&quot;font-medium&quot;&gt;ESG KPI Library&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;span&gt;→&lt;/span&gt;
+                  &lt;/button&gt;
+                  &lt;button className=&quot;w-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white rounded-xl p-4 flex items-center justify-between transition-all hover:scale-105&quot;&gt;
+                    &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+                      &lt;Users className=&quot;w-5 h-5&quot; /&gt;
+                      &lt;span className=&quot;font-medium&quot;&gt;Stakeholder Library&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;span&gt;→&lt;/span&gt;
+                  &lt;/button&gt;
+                  &lt;button className=&quot;w-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white rounded-xl p-4 flex items-center justify-between transition-all hover:scale-105&quot;&gt;
+                    &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+                      &lt;Globe className=&quot;w-5 h-5&quot; /&gt;
+                      &lt;span className=&quot;font-medium&quot;&gt;ESG Initiative&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;span&gt;→&lt;/span&gt;
+                  &lt;/button&gt;
+                  &lt;a 
+                    href=&quot;https://sdgs.un.org/goals&quot; 
+                    target=&quot;_blank&quot; 
+                    rel=&quot;noopener noreferrer&quot;
+                    className=&quot;w-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white rounded-xl p-4 flex items-center justify-between transition-all hover:scale-105&quot;
+                  &gt;
+                    &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+                      &lt;CheckCircle className=&quot;w-5 h-5&quot; /&gt;
+                      &lt;span className=&quot;font-medium&quot;&gt;SDG Goals&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;span&gt;→&lt;/span&gt;
+                  &lt;/a&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* Sustainability Reports */}
+              &lt;div className=&quot;bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6&quot;&gt;
+                &lt;div className=&quot;flex items-center justify-between mb-4&quot;&gt;
+                  &lt;h3 className=&quot;text-emerald-900 font-bold text-sm&quot;&gt;SUSTAINABILITY REPORTS&lt;/h3&gt;
+                  &lt;div className=&quot;flex gap-2&quot;&gt;
+                    &lt;button className=&quot;text-emerald-600 hover:text-emerald-700&quot;&gt;
+                      &lt;Plus className=&quot;w-5 h-5&quot; /&gt;
+                    &lt;/button&gt;
+                    &lt;button className=&quot;text-emerald-600 hover:text-emerald-700&quot;&gt;
+                      &lt;Search className=&quot;w-5 h-5&quot; /&gt;
+                    &lt;/button&gt;
+                    &lt;button className=&quot;text-emerald-600 hover:text-emerald-700&quot;&gt;
+                      &lt;Edit className=&quot;w-5 h-5&quot; /&gt;
+                    &lt;/button&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div className=&quot;bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl p-4 border border-emerald-200&quot;&gt;
+                  &lt;div className=&quot;flex items-center justify-between&quot;&gt;
+                    &lt;span className=&quot;text-sm text-gray-700 font-medium&quot;&gt;Management &amp; Sustainability Report&lt;/span&gt;
+                    &lt;div className=&quot;flex gap-2&quot;&gt;
+                      &lt;button className=&quot;text-emerald-600 hover:text-emerald-700&quot;&gt;
+                        &lt;FileText className=&quot;w-5 h-5&quot; /&gt;
+                      &lt;/button&gt;
+                      &lt;button className=&quot;text-emerald-600 hover:text-emerald-700&quot;&gt;
+                        &lt;Download className=&quot;w-5 h-5&quot; /&gt;
+                      &lt;/button&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* Reports in Progress */}
+              &lt;div className=&quot;bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6&quot;&gt;
+                &lt;div className=&quot;flex items-center justify-between mb-4&quot;&gt;
+                  &lt;h3 className=&quot;text-emerald-900 font-bold text-sm&quot;&gt;SUSTAINABILITY REPORTS IN PROGRESS&lt;/h3&gt;
+                  &lt;button className=&quot;text-emerald-600 hover:text-emerald-700&quot;&gt;
+                    &lt;Search className=&quot;w-5 h-5&quot; /&gt;
+                  &lt;/button&gt;
+                &lt;/div&gt;
+                &lt;div className=&quot;bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-200&quot;&gt;
+                  &lt;div className=&quot;flex items-center justify-between text-sm&quot;&gt;
+                    &lt;span className=&quot;text-gray-700 font-medium&quot;&gt;Management Sustainability Report (WIP)&lt;/span&gt;
+                    &lt;span className=&quot;text-amber-600 font-semibold&quot;&gt;2 - Create report&lt;/span&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* Reports Ready for Review */}
+              &lt;div className=&quot;bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6&quot;&gt;
+                &lt;div className=&quot;flex items-center justify-between mb-4&quot;&gt;
+                  &lt;h3 className=&quot;text-emerald-900 font-bold text-sm&quot;&gt;SUSTAINABILITY REPORTS READY FOR REVIEW / POLICIES&lt;/h3&gt;
+                  &lt;button className=&quot;text-emerald-600 hover:text-emerald-700&quot;&gt;
+                    &lt;Search className=&quot;w-5 h-5&quot; /&gt;
+                  &lt;/button&gt;
+                &lt;/div&gt;
+                &lt;div className=&quot;space-y-3&quot;&gt;
+                  &lt;div className=&quot;bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl p-4 border border-emerald-200 hover:shadow-md transition-all&quot;&gt;
+                    &lt;div className=&quot;flex items-center justify-between text-sm&quot;&gt;
+                      &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+                        &lt;FileText className=&quot;w-5 h-5 text-emerald-600&quot; /&gt;
+                        &lt;span className=&quot;text-gray-700 font-medium&quot;&gt;Grievance, Problem Solving and Disciplinary Policy&lt;/span&gt;
+                      &lt;/div&gt;
+                      &lt;button className=&quot;text-emerald-600 hover:text-emerald-700&quot;&gt;
+                        &lt;Download className=&quot;w-5 h-5&quot; /&gt;
+                      &lt;/button&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                  &lt;div className=&quot;bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl p-4 border border-emerald-200 hover:shadow-md transition-all&quot;&gt;
+                    &lt;div className=&quot;flex items-center justify-between text-sm&quot;&gt;
+                      &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+                        &lt;FileText className=&quot;w-5 h-5 text-emerald-600&quot; /&gt;
+                        &lt;span className=&quot;text-gray-700 font-medium&quot;&gt;Human Rights Policy&lt;/span&gt;
+                      &lt;/div&gt;
+                      &lt;button className=&quot;text-emerald-600 hover:text-emerald-700&quot;&gt;
+                        &lt;Download className=&quot;w-5 h-5&quot; /&gt;
+                      &lt;/button&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                  &lt;div className=&quot;bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl p-4 border border-emerald-200 hover:shadow-md transition-all&quot;&gt;
+                    &lt;div className=&quot;flex items-center justify-between text-sm&quot;&gt;
+                      &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+                        &lt;FileText className=&quot;w-5 h-5 text-emerald-600&quot; /&gt;
+                        &lt;span className=&quot;text-gray-700 font-medium&quot;&gt;Corporate Governance&lt;/span&gt;
+                      &lt;/div&gt;
+                      &lt;button className=&quot;text-emerald-600 hover:text-emerald-700&quot;&gt;
+                        &lt;Download className=&quot;w-5 h-5&quot; /&gt;
+                      &lt;/button&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                  &lt;div className=&quot;bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl p-4 border border-emerald-200 hover:shadow-md transition-all&quot;&gt;
+                    &lt;div className=&quot;flex items-center justify-between text-sm&quot;&gt;
+                      &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+                        &lt;FileText className=&quot;w-5 h-5 text-emerald-600&quot; /&gt;
+                        &lt;span className=&quot;text-gray-700 font-medium&quot;&gt;ESG Policy&lt;/span&gt;
+                      &lt;/div&gt;
+                      &lt;button className=&quot;text-emerald-600 hover:text-emerald-700&quot;&gt;
+                        &lt;Download className=&quot;w-5 h-5&quot; /&gt;
+                      &lt;/button&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;button className=&quot;w-full mt-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl py-3 px-4 text-sm font-semibold transition-all hover:scale-105 shadow-lg&quot;&gt;
+                  Create new report
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          ) : (
+            /* ESG Scorecard Tab */
+            &lt;div className=&quot;space-y-6&quot;&gt;
+              {/* ESG Ratings Table */}
+              &lt;div className=&quot;bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl overflow-hidden&quot;&gt;
+                &lt;div className=&quot;bg-gradient-to-r from-emerald-600 to-teal-600 p-6&quot;&gt;
+                  &lt;h2 className=&quot;text-2xl font-bold text-white&quot;&gt;ESG Ratings from Rating Agencies&lt;/h2&gt;
+                  &lt;p className=&quot;text-sm text-white/80 mt-1&quot;&gt;Independent ESG assessments and scores&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div className=&quot;overflow-x-auto&quot;&gt;
+                  &lt;table className=&quot;w-full&quot;&gt;
+                    &lt;thead className=&quot;bg-emerald-50&quot;&gt;
+                      &lt;tr&gt;
+                        &lt;th className=&quot;px-6 py-4 text-left text-sm font-semibold text-emerald-900&quot;&gt;Rating Agency&lt;/th&gt;
+                        &lt;th className=&quot;px-6 py-4 text-left text-sm font-semibold text-emerald-900&quot;&gt;Rating&lt;/th&gt;
+                        &lt;th className=&quot;px-6 py-4 text-left text-sm font-semibold text-emerald-900&quot;&gt;Score&lt;/th&gt;
+                        &lt;th className=&quot;px-6 py-4 text-left text-sm font-semibold text-emerald-900&quot;&gt;Trend&lt;/th&gt;
+                        &lt;th className=&quot;px-6 py-4 text-left text-sm font-semibold text-emerald-900&quot;&gt;Last Updated&lt;/th&gt;
+                      &lt;/tr&gt;
+                    &lt;/thead&gt;
+                    &lt;tbody className=&quot;divide-y divide-emerald-100&quot;&gt;
+                      {esgRatings.map((rating, index) =&gt; (
+                        &lt;tr key={index} className=&quot;hover:bg-emerald-50/50 transition-colors&quot;&gt;
+                          &lt;td className=&quot;px-6 py-4&quot;&gt;
+                            &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+                              &lt;div className={`w-2 h-2 rounded-full ${rating.color.replace('text-', 'bg-')}`}&gt;&lt;/div&gt;
+                              &lt;span className=&quot;font-medium text-gray-900&quot;&gt;{rating.agency}&lt;/span&gt;
+                            &lt;/div&gt;
+                          &lt;/td&gt;
+                          &lt;td className=&quot;px-6 py-4&quot;&gt;
+                            &lt;span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold ${rating.color} bg-opacity-10`}&gt;
+                              {rating.rating}
+                            &lt;/span&gt;
+                          &lt;/td&gt;
+                          &lt;td className=&quot;px-6 py-4&quot;&gt;
+                            &lt;span className=&quot;text-gray-900 font-medium&quot;&gt;{rating.score}&lt;/span&gt;
+                          &lt;/td&gt;
+                          &lt;td className=&quot;px-6 py-4&quot;&gt;
+                            &lt;div className=&quot;flex items-center gap-1&quot;&gt;
+                              {rating.trend === 'up' &amp;&amp; (
+                                &lt;&gt;
+                                  &lt;TrendingUp className=&quot;w-4 h-4 text-emerald-600&quot; /&gt;
+                                  &lt;span className=&quot;text-sm text-emerald-600 font-medium&quot;&gt;Improving&lt;/span&gt;
+                                &lt;/&gt;
+                              )}
+                              {rating.trend === 'down' &amp;&amp; (
+                                &lt;&gt;
+                                  &lt;TrendingDown className=&quot;w-4 h-4 text-red-600&quot; /&gt;
+                                  &lt;span className=&quot;text-sm text-red-600 font-medium&quot;&gt;Declining&lt;/span&gt;
+                                &lt;/&gt;
+                              )}
+                              {rating.trend === 'stable' &amp;&amp; (
+                                &lt;&gt;
+                                  &lt;Minus className=&quot;w-4 h-4 text-gray-600&quot; /&gt;
+                                  &lt;span className=&quot;text-sm text-gray-600 font-medium&quot;&gt;Stable&lt;/span&gt;
+                                &lt;/&gt;
+                              )}
+                            &lt;/div&gt;
+                          &lt;/td&gt;
+                          &lt;td className=&quot;px-6 py-4&quot;&gt;
+                            &lt;span className=&quot;text-sm text-gray-600&quot;&gt;{rating.lastUpdated}&lt;/span&gt;
+                          &lt;/td&gt;
+                        &lt;/tr&gt;
+                      ))}
+                    &lt;/tbody&gt;
+                  &lt;/table&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              {/* Rating Scale Reference */}
+              &lt;div className=&quot;grid grid-cols-1 md:grid-cols-3 gap-6&quot;&gt;
+                &lt;div className=&quot;bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 border-t-4 border-emerald-500&quot;&gt;
+                  &lt;div className=&quot;flex items-center gap-2 mb-4&quot;&gt;
+                    &lt;Leaf className=&quot;w-5 h-5 text-emerald-600&quot; /&gt;
+                    &lt;h3 className=&quot;font-semibold text-gray-900&quot;&gt;S&amp;P Global Scale&lt;/h3&gt;
+                  &lt;/div&gt;
+                  &lt;div className=&quot;space-y-2 text-sm&quot;&gt;
+                    &lt;div className=&quot;flex justify-between p-2 rounded bg-emerald-50&quot;&gt;&lt;span className=&quot;font-medium&quot;&gt;A+, A, A-&lt;/span&gt;&lt;span className=&quot;text-emerald-600 font-semibold&quot;&gt;Advanced&lt;/span&gt;&lt;/div&gt;
+                    &lt;div className=&quot;flex justify-between p-2 rounded bg-blue-50&quot;&gt;&lt;span className=&quot;font-medium&quot;&gt;B+, B, B-&lt;/span&gt;&lt;span className=&quot;text-blue-600 font-semibold&quot;&gt;Good&lt;/span&gt;&lt;/div&gt;
+                    &lt;div className=&quot;flex justify-between p-2 rounded bg-amber-50&quot;&gt;&lt;span className=&quot;font-medium&quot;&gt;C+, C, C-&lt;/span&gt;&lt;span className=&quot;text-amber-600 font-semibold&quot;&gt;Fair&lt;/span&gt;&lt;/div&gt;
+                    &lt;div className=&quot;flex justify-between p-2 rounded bg-red-50&quot;&gt;&lt;span className=&quot;font-medium&quot;&gt;D&lt;/span&gt;&lt;span className=&quot;text-red-600 font-semibold&quot;&gt;Poor&lt;/span&gt;&lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div className=&quot;bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 border-t-4 border-teal-500&quot;&gt;
+                  &lt;div className=&quot;flex items-center gap-2 mb-4&quot;&gt;
+                    &lt;Globe className=&quot;w-5 h-5 text-teal-600&quot; /&gt;
+                    &lt;h3 className=&quot;font-semibold text-gray-900&quot;&gt;MSCI Scale&lt;/h3&gt;
+                  &lt;/div&gt;
+                  &lt;div className=&quot;space-y-2 text-sm&quot;&gt;
+                    &lt;div className=&quot;flex justify-between p-2 rounded bg-emerald-50&quot;&gt;&lt;span className=&quot;font-medium&quot;&gt;AAA, AA&lt;/span&gt;&lt;span className=&quot;text-emerald-600 font-semibold&quot;&gt;Leader&lt;/span&gt;&lt;/div&gt;
+                    &lt;div className=&quot;flex justify-between p-2 rounded bg-blue-50&quot;&gt;&lt;span className=&quot;font-medium&quot;&gt;A, BBB, BB&lt;/span&gt;&lt;span className=&quot;text-blue-600 font-semibold&quot;&gt;Average&lt;/span&gt;&lt;/div&gt;
+                    &lt;div className=&quot;flex justify-between p-2 rounded bg-red-50&quot;&gt;&lt;span className=&quot;font-medium&quot;&gt;B, CCC&lt;/span&gt;&lt;span className=&quot;text-red-600 font-semibold&quot;&gt;Laggard&lt;/span&gt;&lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div className=&quot;bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 border-t-4 border-cyan-500&quot;&gt;
+                  &lt;div className=&quot;flex items-center gap-2 mb-4&quot;&gt;
+                    &lt;Droplets className=&quot;w-5 h-5 text-cyan-600&quot; /&gt;
+                    &lt;h3 className=&quot;font-semibold text-gray-900&quot;&gt;Sustainalytics Risk&lt;/h3&gt;
+                  &lt;/div&gt;
+                  &lt;div className=&quot;space-y-2 text-sm&quot;&gt;
+                    &lt;div className=&quot;flex justify-between p-2 rounded bg-emerald-50&quot;&gt;&lt;span className=&quot;font-medium&quot;&gt;0-10&lt;/span&gt;&lt;span className=&quot;text-emerald-600 font-semibold&quot;&gt;Negligible&lt;/span&gt;&lt;/div&gt;
+                    &lt;div className=&quot;flex justify-between p-2 rounded bg-blue-50&quot;&gt;&lt;span className=&quot;font-medium&quot;&gt;10-20&lt;/span&gt;&lt;span className=&quot;text-blue-600 font-semibold&quot;&gt;Low&lt;/span&gt;&lt;/div&gt;
+                    &lt;div className=&quot;flex justify-between p-2 rounded bg-amber-50&quot;&gt;&lt;span className=&quot;font-medium&quot;&gt;20-30&lt;/span&gt;&lt;span className=&quot;text-amber-600 font-semibold&quot;&gt;Medium&lt;/span&gt;&lt;/div&gt;
+                    &lt;div className=&quot;flex justify-between p-2 rounded bg-orange-50&quot;&gt;&lt;span className=&quot;font-medium&quot;&gt;30-40&lt;/span&gt;&lt;span className=&quot;text-orange-600 font-semibold&quot;&gt;High&lt;/span&gt;&lt;/div&gt;
+                    &lt;div className=&quot;flex justify-between p-2 rounded bg-red-50&quot;&gt;&lt;span className=&quot;font-medium&quot;&gt;40+&lt;/span&gt;&lt;span className=&quot;text-red-600 font-semibold&quot;&gt;Severe&lt;/span&gt;&lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          )}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default ESGDashboard;</pre>
+</body>
+</html>
